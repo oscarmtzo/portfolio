@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oscar | Senior Developer & Robotics Builder</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #121935;
+      --card: rgba(255,255,255,0.06);
+      --text: #eef2ff;
+      --muted: #b6c0e0;
+      --accent: #7c9cff;
+      --accent-2: #56e0c5;
+      --border: rgba(255,255,255,0.12);
+      --shadow: 0 20px 60px rgba(0,0,0,0.35);
+      --radius: 22px;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(124,156,255,0.18), transparent 30%),
+        radial-gradient(circle at right, rgba(86,224,197,0.14), transparent 22%),
+        linear-gradient(180deg, #0a0f1f 0%, #0d1430 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(100% - 2rem, var(--max));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(10, 15, 31, 0.7);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 0;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .brand span {
+      color: var(--accent-2);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.95rem;
+      transition: 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 5.5rem 0 3rem;
+      min-height: 90vh;
+      display: grid;
+      align-items: center;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(124,156,255,0.12);
+      border: 1px solid rgba(124,156,255,0.22);
+      color: #dce5ff;
+      font-size: 0.9rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 7vw, 5.2rem);
+      line-height: 1;
+      margin: 0 0 1rem;
+      letter-spacing: -0.04em;
+    }
+
+    .gradient {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 62ch;
+      margin: 0 0 1.5rem;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 0.9rem 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #07111f;
+      box-shadow: 0 14px 30px rgba(86,224,197,0.2);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.9rem;
+      margin-top: 1.5rem;
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1rem;
+      box-shadow: var(--shadow);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.3rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .hero-card,
+    .panel,
+    .project,
+    .timeline-item,
+    .skill-card,
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: 1.6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: auto -30% -30% auto;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(124,156,255,0.3), transparent 70%);
+      filter: blur(10px);
+    }
+
+    .profile-badge {
+      width: 76px;
+      height: 76px;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(124,156,255,0.3), rgba(86,224,197,0.25));
+      border: 1px solid rgba(255,255,255,0.12);
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .mini-list {
+      display: grid;
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .mini-item {
+      padding: 0.9rem 1rem;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .section {
+      padding: 1.5rem 0 4rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: end;
+      margin-bottom: 1.5rem;
+    }
+
+    .section h2 {
+      margin: 0;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      letter-spacing: -0.03em;
+    }
+
+    .section-header p {
+      max-width: 58ch;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .about-grid,
+    .skills-grid,
+    .projects-grid,
+    .contact-grid {
+      display: grid;
+      gap: 1.2rem;
+    }
+
+    .about-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+
+    .panel {
+      padding: 1.4rem;
+    }
+
+    .panel p,
+    .panel li,
+    .project p,
+    .timeline-item p,
+    .contact-card p,
+    .skill-card p {
+      color: var(--muted);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 1rem;
+    }
+
+    .chip {
+      padding: 0.55rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.09);
+    }
+
+    .skills-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .skill-card {
+      padding: 1.2rem;
+    }
+
+    .skill-card h3,
+    .project h3,
+    .timeline-item h3,
+    .contact-card h3,
+    .panel h3 {
+      margin-top: 0;
+      margin-bottom: 0.6rem;
+    }
+
+    .skill-meter {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+      margin-top: 0.9rem;
+    }
+
+    .skill-meter span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      width: 0;
+      transition: width 1s ease;
+    }
+
+    .projects-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .project {
+      padding: 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .project-tag {
+      font-size: 0.78rem;
+      padding: 0.35rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(86,224,197,0.12);
+      border: 1px solid rgba(86,224,197,0.22);
+      color: #d8fff5;
+      white-space: nowrap;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .timeline-item {
+      padding: 1.2rem;
+      position: relative;
+    }
+
+    .timeline-item small {
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+
+    .contact-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .contact-card {
+      padding: 1.4rem;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .footer {
+      padding: 1rem 0 3rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid,
+      .projects-grid,
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 4rem;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .section-header {
+        flex-direction: column;
+        align-items: start;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .nav-inner {
+        flex-direction: column;
+        align-items: start;
+      }
+
+      .nav-links {
+        gap: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#home">Oscar<span>.</span></a>
+      <nav class="nav-links">
+        <a href="#about">Sobre mí</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Proyectos</a>
+        <a href="#journey">Trayectoria</a>
+        <a href="#contact">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="reveal visible">
+          <div class="eyebrow">Senior Developer · Digital Engineering · Robotics Builder</div>
+          <h1>
+            Construyo software con visión de <span class="gradient">arquitectura</span>,
+            automatización y producto.
+          </h1>
+          <p>
+            Soy un desarrollador enfocado en integraciones, backend y sistemas inteligentes. Trabajo con MuleSoft y Boomi,
+            y al mismo tiempo exploro robótica, ROS, simulación, FastAPI, Rust y experiencias web simples pero poderosas.
+            Me interesa cerrar la distancia entre software, manufactura y sistemas físicos.
+          </p>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#projects">Ver proyectos</a>
+            <a class="btn btn-secondary" href="#contact">Hablemos</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>Senior Dev</strong>
+              <span>Integraciones, APIs y delivery empresarial</span>
+            </div>
+            <div class="stat">
+              <strong>Master’s</strong>
+              <span>Tecnología de cómputo con interés en ISF + robótica</span>
+            </div>
+            <div class="stat">
+              <strong>Builder</strong>
+              <span>Web, simulación, automatización y hardware creativo</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card reveal">
+          <div class="profile-badge"><Obj>O</Obj></div>
+          <h3>Lo que me mueve</h3>
+          <p>
+            No solo quiero programar features. Quiero diseñar sistemas útiles, elegantes y estratégicos:
+            desde APIs hasta robots, desde portales web hasta herramientas de simulación.
+          </p>
+
+          <div class="mini-list">
+            <div class="mini-item">
+              <strong>Now</strong><br>
+              Profundizando en backend, FastAPI, JavaScript, Rust y arquitectura.
+            </div>
+            <div class="mini-item">
+              <strong>Research Track</strong><br>
+              Incremental Sheet Forming, ROS, simulación, control y manufactura asistida por robots.
+            </div>
+            <div class="mini-item">
+              <strong>Career Direction</strong><br>
+              Evolución de Senior Developer hacia roles de estrategia, arquitectura y diseño de soluciones.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <h2>Sobre mí</h2>
+          </div>
+          <p>
+            Tengo formación en ingeniería aeronáutica y actualmente curso una maestría en tecnología de cómputo.
+            Mi perfil mezcla software empresarial, curiosidad técnica y una ambición clara por construir sistemas más completos.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="panel reveal">
+            <h3>Mi perfil</h3>
+            <p>
+              Trabajo en digital engineering con experiencia en integraciones y APIs empresariales. Me siento cómodo conectando servicios,
+              depurando flujos, pensando en CI/CD y entendiendo cómo una plataforma completa entrega valor real.
+            </p>
+            <p>
+              Al mismo tiempo, estoy expandiendo mi perfil hacia áreas más profundas: backend moderno, sistemas distribuidos,
+              automatización industrial, simulación física y software para robótica.
+            </p>
+            <div class="chips">
+              <span class="chip">MuleSoft</span>
+              <span class="chip">Boomi</span>
+              <span class="chip">FastAPI</span>
+              <span class="chip">Python</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">Rust</span>
+              <span class="chip">ROS</span>
+              <span class="chip">CI/CD</span>
+              <span class="chip">DevOps mindset</span>
+            </div>
+          </article>
+
+          <article class="panel reveal">
+            <h3>Lo que busco construir</h3>
+            <ul>
+              <li>Portales y herramientas web simples, claras y funcionales.</li>
+              <li>APIs bien diseñadas, con validación, documentación y mantenimiento real.</li>
+              <li>Software para robots y manufactura asistida por computadora.</li>
+              <li>Sistemas que unan backend, simulación y hardware.</li>
+              <li>Productos con pensamiento estratégico, no solo implementación táctica.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <h2>Skills</h2>
+          </div>
+          <p>
+            Estas áreas resumen tanto mi experiencia actual como la dirección técnica hacia la que estoy creciendo.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <h3>Enterprise Integrations</h3>
+            <p>Diseño e implementación de flujos, APIs y conectividad entre plataformas.</p>
+            <div class="skill-meter"><span data-width="92%"></span></div>
+          </article>
+          <article class="skill-card reveal">
+            <h3>Backend Development</h3>
+            <p>Fundamentos sólidos para construir servicios con Python, FastAPI y JavaScript.</p>
+            <div class="skill-meter"><span data-width="78%"></span></div>
+          </article>
+          <article class="skill-card reveal">
+            <h3>Robotics & Simulation</h3>
+            <p>Exploración seria de ROS, control, simulación y software para manufactura.</p>
+            <div class="skill-meter"><span data-width="72%"></span></div>
+          </article>
+          <article class="skill-card reveal">
+            <h3>Architecture Thinking</h3>
+            <p>Interés creciente en diseño de soluciones, estrategia técnica y visión de producto.</p>
+            <div class="skill-meter"><span data-width="84%"></span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <h2>Proyectos destacados</h2>
+          </div>
+          <p>
+            Algunos proyectos reflejan mi trabajo actual y otros muestran claramente el tipo de sistemas que quiero construir.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project reveal">
+            <div class="project-top">
+              <h3>ISF + Robot de 6 ejes</h3>
+              <span class="project-tag">Research</span>
+            </div>
+            <p>
+              Proyecto orientado a combinar robótica, trayectorias, simulación y manufactura incremental de lámina metálica.
+              La meta es llevar software y automatización hacia un entorno físico real.
+            </p>
+            <div class="chips">
+              <span class="chip">ROS 2</span>
+              <span class="chip">Simulation</span>
+              <span class="chip">Path planning</span>
+            </div>
+          </article>
+
+          <article class="project reveal">
+            <div class="project-top">
+              <h3>PWA para firmar PDFs</h3>
+              <span class="project-tag">Product</span>
+            </div>
+            <p>
+              Aplicación web mobile-first para cargar, firmar y generar documentos PDF firmados,
+              con enfoque en simplicidad, experiencia usable y funcionamiento instalable/offline.
+            </p>
+            <div class="chips">
+              <span class="chip">HTML</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">PWA</span>
+            </div>
+          </article>
+
+          <article class="project reveal">
+            <div class="project-top">
+              <h3>Keyboard app para iPad</h3>
+              <span class="project-tag">Exploration</span>
+            </div>
+            <p>
+              Idea de una app de teclado con configuraciones personalizadas y posible integración entre lógica en Rust y capa nativa en Swift.
+            </p>
+            <div class="chips">
+              <span class="chip">Rust</span>
+              <span class="chip">Swift</span>
+              <span class="chip">iPadOS</span>
+            </div>
+          </article>
+
+          <article class="project reveal">
+            <div class="project-top">
+              <h3>Portfolio & Web UI</h3>
+              <span class="project-tag">Web Dev</span>
+            </div>
+            <p>
+              Interfaces simples, elegantes y directas que comuniquen valor rápidamente. Me interesa que el frontend sea claro, ligero y útil.
+            </p>
+            <div class="chips">
+              <span class="chip">HTML</span>
+              <span class="chip">CSS</span>
+              <span class="chip">JavaScript</span>
+            </div>
+          </article>
+
+          <article class="project reveal">
+            <div class="project-top">
+              <h3>FastAPI Learning Track</h3>
+              <span class="project-tag">Backend</span>
+            </div>
+            <p>
+              Ruta intensiva para fortalecer fundamentos de Python y APIs modernas con validación, Swagger, organización de proyecto y buenas bases para entrevistas técnicas.
+            </p>
+            <div class="chips">
+              <span class="chip">Python</span>
+              <span class="chip">Pydantic</span>
+              <span class="chip">Uvicorn</span>
+            </div>
+          </article>
+
+          <article class="project reveal">
+            <div class="project-top">
+              <h3>Automation + DevOps</h3>
+              <span class="project-tag">Systems</span>
+            </div>
+            <p>
+              Interés constante en despliegues, configuración, troubleshooting y cadenas de entrega que permitan mover software con más seguridad y claridad.
+            </p>
+            <div class="chips">
+              <span class="chip">GitHub Actions</span>
+              <span class="chip">Maven</span>
+              <span class="chip">Cloud</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="journey">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <h2>Trayectoria</h2>
+          </div>
+          <p>
+            Mi camino no es lineal: une ingeniería, software empresarial, aprendizaje autodirigido y una visión cada vez más orientada a arquitectura y sistemas robóticos.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <small>Base</small>
+            <h3>Ingeniería aeronáutica</h3>
+            <p>
+              Formación técnica con bases para pensar en sistemas físicos, precisión, modelado y problemas complejos del mundo real.
+            </p>
+          </article>
+          <article class="timeline-item reveal">
+            <small>Professional</small>
+            <h3>Senior Developer en Digital Engineering</h3>
+            <p>
+              Experiencia en integración de sistemas, APIs y delivery empresarial, con interés en subir de ejecución a estrategia técnica.
+            </p>
+          </article>
+          <article class="timeline-item reveal">
+            <small>Graduate Work</small>
+            <h3>Maestría en tecnología de cómputo</h3>
+            <p>
+              Investigación y desarrollo alrededor de software, simulación, robótica y posibles aplicaciones industriales.
+            </p>
+          </article>
+          <article class="timeline-item reveal">
+            <small>Next</small>
+            <h3>Arquitectura + sistemas inteligentes</h3>
+            <p>
+              La meta es diseñar productos y plataformas donde backend, automatización, UX, hardware y estrategia convivan en una sola visión.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <h2>Contacto</h2>
+          </div>
+          <p>
+            <i>
+              Este bloque puede conectarse después a tu email, LinkedIn, GitHub o a un backend real. Por ahora funciona como demo interactiva de una sola página.
+
+            </i>
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <article class="contact-card reveal">
+            <h3>Colaboremos</h3>
+            <p>
+              Estoy interesado en software con propósito: integraciones modernas, herramientas de productividad,
+              backend claro, automatización y robótica aplicada.
+            </p>
+            <div class="chips">
+              <span class="chip">API Design</span>
+              <span class="chip">Product Thinking</span>
+              <span class="chip">Robotics Software</span>
+              <span class="chip">Web Apps</span>
+            </div>
+          </article>
+
+          <article class="contact-card reveal">
+            <h3>Demo de formulario</h3>
+            <form class="contact-form" id="contactForm">
+              <input type="text" name="name" placeholder="Tu nombre" required />
+              <input type="email" name="email" placeholder="Tu email" required />
+              <textarea name="message" placeholder="Cuéntame sobre tu proyecto" required></textarea>
+              <button class="btn btn-primary" type="submit">Enviar demo</button>
+            </form>
+            <p id="formMessage" aria-live="polite"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Hecho con HTML, CSS y JavaScript simple · Diseñado para comunicar visión, trayectoria y proyectos.
+    </div>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const sections = [...document.querySelectorAll('main section')];
+    const skillBars = document.querySelectorAll('.skill-meter span');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.14 });
+
+    reveals.forEach(el => observer.observe(el));
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    }, { threshold: 0.45 });
+
+    sections.forEach(section => sectionObserver.observe(section));
+
+    const skillObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.querySelectorAll('span').forEach(bar => {
+            bar.style.width = bar.dataset.width;
+          });
+        }
+      });
+    }, { threshold: 0.35 });
+
+    document.querySelectorAll('.skill-card').forEach(card => skillObserver.observe(card));
+
+    const contactForm = document.getElementById('contactForm');
+    const formMessage = document.getElementById('formMessage');
+
+    contactForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const formData = new FormData(contactForm);
+      const name = formData.get('name');
+      formMessage.textContent = `Gracias, ${name}. Este formulario es una demo de frontend; luego puede conectarse a un backend real.`;
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
